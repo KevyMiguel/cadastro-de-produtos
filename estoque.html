@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+</head>
+<body>
+    <h1>Cadastro de produtos</h1>
+    <section id="inputs">
+        <input type="text" name="nomeProduto" id="nomeProduto" placeholder="Nome">
+        <input type="text" name="valorProduto" id="valorProduto" placeholder="Valor">
+        <input type="text" name="quantidadeProduto" id="quantidadeProduto" placeholder="Quantidade">
+        <button id="addProduct">Adicionar produto</button>
+    </section>
+    <br>
+    <div id="estoqueContainer"></div>
+    <!-- <section class="estoque">
+        <p>Caderno escolar</p>
+        <p>R$7,35</p>
+        <p>10</p>
+        <div class="acoes">
+            <button class="mais">+1</button>
+            <button class="menos">-1</button>
+        </div>
+    </section>
+    <section class="estoque">
+        <p>Estojo</p>
+        <p>R$5</p>
+        <p>5</p>
+        <div class="acoes">
+            <button class="mais">+1</button>
+            <button class="menos">-1</button>
+        </div>
+    </section>
+    <section class="estoque">
+        <p>Mochila</p>
+        <p>R$40</p>
+        <p>3</p>
+        <div class="acoes">
+            <button class="mais">+1</button>
+            <button class="menos">-1</button>
+        </div>
+    </section>
+    <section class="estoque">
+        <p>Lápis Gavião</p>
+        <p>R$9,50</p>
+        <p>7</p>
+        <div class="acoes">
+            <button class="mais">+1</button>
+            <button class="menos">-1</button>
+        </div>
+    </section>
+    <section class="estoque">
+        <p>Caderno de artes</p>
+        <p>R$15</p>
+        <p>10</p>
+        <div class="acoes">
+            <button class="mais">+1</button>
+            <button class="menos">-1</button>
+        </div>
+    </section> -->
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+        }
+
+        body {
+            min-height: 100%;
+            background-image: linear-gradient(90deg, rgb(10, 64, 52), rgb(89, 74, 10));
+            display: flex;
+            flex-direction: column;
+        }
+
+        body > h1 {
+            text-align: center;
+        }
+
+        button {
+            color: black;
+            cursor: pointer;
+        }
+
+        input {
+            color: black;
+        }
+
+        input::placeholder {
+            text-align: center;
+        }
+
+        section#inputs {
+            display: flex;
+            justify-content: center;
+            gap: 20px
+        }
+
+        #addProduct {
+            transition: all 0.2s ease-in-out
+        }
+
+        #addProduct:hover {
+            background-color: grey;
+        }
+
+        section.estoque {
+            display: grid;
+            /* 4 colunas: Nome (2x maior), Valor, Quantidade, e Botões */
+            grid-template-columns: 2fr 1fr 1fr auto; 
+            align-items: center; /* Deixa texto e botões alinhados na mesma altura */
+            max-width: 600px;
+            width: 100%;
+            margin: 8px auto;
+            padding: 8px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        div.acoes {
+            display: flex; /* Garante que +1 e -1 fiquem lado a lado (row) */
+            gap: 5px;      /* Dá um espacinho entre os dois botões */
+        }
+
+        div.acoes button {
+            padding: 2px 8px; /* Deixa o botão mais fácil de clicar */
+            cursor: pointer;
+        }
+
+        .mais {
+            background-color: green;
+            color: white;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .mais:hover {
+            background-color: limegreen;
+        }
+
+        .menos {
+            background-color: red;
+            color: white;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .menos:hover {
+            background-color: darkred;
+        }
+    </style>
+    <!-- JavaScript -->
+    <script>
+        const produtos = [
+            {
+                name: 'Caderno escolar',
+                price: 'R$7,35',
+                quantify: '10'
+            },
+            {
+                name: 'Estojo',
+                price: 'R$5',
+                quantify: '5'
+            },
+            {
+                name: 'Mochila',
+                price: 'R$40',
+                quantify: '3'
+            },
+            {
+                name: 'Lápis Gavião',
+                price: 'R$9,50',
+                quantify: '7'
+            },
+            {
+                name: 'Caderno de artes',
+                price: 'R$15',
+                quantify: '10'
+            }
+        ]
+
+        const inputName = document.getElementById('nomeProduto');
+        const inputPrice = document.getElementById('valorProduto');
+        const inputQuantify = document.getElementById('quantidadeProduto');
+        const buttonAddProduct = document.getElementById('addProduct');
+
+        function Adicionar(){
+            // let productTest = "<p>Lápis anti-colorido - 24 cores</p>";
+            // let valueTest = "<p>R$87,80</p>";
+            // let QuantifyTest = "<p>12</p>";
+            
+            let productNAME = inputName.value;
+            let productPRICE = inputPrice.value;
+            let productQUANTIFY = inputQuantify.value;
+            const inventoryItems = `
+            <section class="estoque">
+                <p>${productNAME}</p>
+                <p>${productPRICE}</p>
+                <p>${productQUANTIFY}</p>
+                <div class="acoes">
+                    <button class="mais">+1</button>
+                    <button class="menos">-1</button>
+                </div>
+            </section>
+            `;
+            estoqueContainer.insertAdjacentHTML("afterbegin", inventoryItems);
+            
+            produtosAtuais.unshift({name: productNAME, price: productPRICE, quantify: productQUANTIFY});
+            localStorage.setItem('estoque', JSON.stringify(produtosAtuais));
+            
+            // temp:
+            console.log(produtosAtuais);
+            console.log(produtos);
+        }
+
+        buttonAddProduct.addEventListener("click", Adicionar);
+
+        // Arrow function para detectar o novo botão que recebeu o evento de clique e fazer funcionar o código de mais e de menos em QUANTIDADE
+        document.body.addEventListener("click", (event) => {
+            const botao = event.target;
+
+            const linha = botao.closest('.estoque');
+            if(!linha){
+                return;
+            }
+            const paragrafos = linha.querySelectorAll('p');
+            let QuantidadeProduto = Number(paragrafos[2].textContent);
+            
+            if(botao.matches('.mais')){
+                QuantidadeProduto = QuantidadeProduto + 1;
+            } else if(botao.matches('.menos')){
+                if(QuantidadeProduto > 0){
+                    QuantidadeProduto = QuantidadeProduto - 1;
+                }
+            }
+            paragrafos[2].textContent = QuantidadeProduto;
+
+        })
+
+        // LocalStorage
+        let produtosAtuais;
+        // localStorage.setItem('estoque', JSON.stringify(produtos));
+        const dadosSalvos = localStorage.getItem('estoque');
+        const produtosRecuperados = JSON.parse(dadosSalvos);
+        if (dadosSalvos !== null){
+            produtosAtuais = produtosRecuperados;
+        } else {
+            produtosAtuais = produtos;
+            localStorage.setItem('estoque', JSON.stringify(produtosAtuais));
+        }
+
+        const estoqueContainer = document.getElementById('estoqueContainer');
+        produtosAtuais.forEach((produto) => {
+            const inventoryItems = `
+            <section class="estoque">
+                <p>${produto.name}</p>
+                <p>${produto.price}</p>
+                <p>${produto.quantify}</p>
+                <div class="acoes">
+                    <button class="mais">+1</button>
+                    <button class="menos">-1</button>
+                </div>
+            </section>
+            `;
+            estoqueContainer.insertAdjacentHTML("beforeend", inventoryItems);
+        });
+    </script>
+</body>
+</html>
+
+<!-- 01/12/2026 -->

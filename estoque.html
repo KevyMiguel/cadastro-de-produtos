@@ -1,3 +1,6 @@
+<!-- Iniciado em 30/11/2026 -->
+<!-- Terminado em 02/12/2026 -->
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estoque</title>
 </head>
+
 <body>
     <h1>Cadastro de produtos</h1>
     <section id="inputs">
@@ -76,7 +80,7 @@
             flex-direction: column;
         }
 
-        body > h1 {
+        body>h1 {
             text-align: center;
         }
 
@@ -110,8 +114,9 @@
         section.estoque {
             display: grid;
             /* 4 colunas: Nome (2x maior), Valor, Quantidade, e Botões */
-            grid-template-columns: 2fr 1fr 1fr auto; 
-            align-items: center; /* Deixa texto e botões alinhados na mesma altura */
+            grid-template-columns: 2fr 1fr 1fr auto;
+            align-items: center;
+            /* Deixa texto e botões alinhados na mesma altura */
             max-width: 600px;
             width: 100%;
             margin: 8px auto;
@@ -121,12 +126,15 @@
         }
 
         div.acoes {
-            display: flex; /* Garante que +1 e -1 fiquem lado a lado (row) */
-            gap: 5px;      /* Dá um espacinho entre os dois botões */
+            display: flex;
+            /* Garante que +1 e -1 fiquem lado a lado (row) */
+            gap: 5px;
+            /* Dá um espacinho entre os dois botões */
         }
 
         div.acoes button {
-            padding: 2px 8px; /* Deixa o botão mais fácil de clicar */
+            padding: 2px 8px;
+            /* Deixa o botão mais fácil de clicar */
             cursor: pointer;
         }
 
@@ -135,7 +143,7 @@
             color: white;
             transition: all 0.2s ease-in-out;
         }
-        
+
         .mais:hover {
             background-color: limegreen;
         }
@@ -185,11 +193,11 @@
         const inputQuantify = document.getElementById('quantidadeProduto');
         const buttonAddProduct = document.getElementById('addProduct');
 
-        function Adicionar(){
+        function Adicionar() {
             // let productTest = "<p>Lápis anti-colorido - 24 cores</p>";
             // let valueTest = "<p>R$87,80</p>";
             // let QuantifyTest = "<p>12</p>";
-            
+
             let productNAME = inputName.value;
             let productPRICE = inputPrice.value;
             let productQUANTIFY = inputQuantify.value;
@@ -205,10 +213,10 @@
             </section>
             `;
             estoqueContainer.insertAdjacentHTML("afterbegin", inventoryItems);
-            
-            produtosAtuais.unshift({name: productNAME, price: productPRICE, quantify: productQUANTIFY});
+
+            produtosAtuais.unshift({ name: productNAME, price: productPRICE, quantify: productQUANTIFY });
             localStorage.setItem('estoque', JSON.stringify(produtosAtuais));
-            
+
             // temp:
             console.log(produtosAtuais);
             console.log(produtos);
@@ -221,21 +229,24 @@
             const botao = event.target;
 
             const linha = botao.closest('.estoque');
-            if(!linha){
+            if (!linha) {
                 return;
             }
             const paragrafos = linha.querySelectorAll('p');
             let QuantidadeProduto = Number(paragrafos[2].textContent);
-            
-            if(botao.matches('.mais')){
+
+            if (botao.matches('.mais')) {
                 QuantidadeProduto = QuantidadeProduto + 1;
-            } else if(botao.matches('.menos')){
-                if(QuantidadeProduto > 0){
+            } else if (botao.matches('.menos')) {
+                if (QuantidadeProduto > 0) {
                     QuantidadeProduto = QuantidadeProduto - 1;
                 }
             }
             paragrafos[2].textContent = QuantidadeProduto;
 
+            const indice = Array.from(estoqueContainer.children).indexOf(linha);
+            produtosAtuais[indice].quantify = QuantidadeProduto;
+            localStorage.setItem('estoque', JSON.stringify(produtosAtuais));
         })
 
         // LocalStorage
@@ -243,7 +254,7 @@
         // localStorage.setItem('estoque', JSON.stringify(produtos));
         const dadosSalvos = localStorage.getItem('estoque');
         const produtosRecuperados = JSON.parse(dadosSalvos);
-        if (dadosSalvos !== null){
+        if (dadosSalvos !== null) {
             produtosAtuais = produtosRecuperados;
         } else {
             produtosAtuais = produtos;
@@ -265,8 +276,14 @@
             `;
             estoqueContainer.insertAdjacentHTML("beforeend", inventoryItems);
         });
+
+        // ZERAR
+
+        // produtosAtuais.forEach((produto) => {
+        //     produto.quantify = 0;
+        // });
+        // localStorage.setItem('estoque', JSON.stringify(produtosAtuais));
     </script>
 </body>
-</html>
 
-<!-- 01/12/2026 -->
+</html>

@@ -1,5 +1,7 @@
 # 📦 Documentação — Cadastro de produtos
 
+Obbservação: README e parte do código (JavaScript) feito com a ajuda do ChatGPT.
+
 ## 1. Objetivo do projeto
 
 Sistema simples de cadastro e gerenciamento de produtos utilizando HTML, CSS e JavaScript.
